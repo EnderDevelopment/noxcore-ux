@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoxCore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NoxCore</span>
+      </div>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">◎</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="modules">
+          <span class="nav-icon">▤</span><span>Modules</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙</span><span>Settings</span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <span class="nav-icon">ⓘ</span><span>About</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">v1.0 · NoxCore</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <span class="status-pill" id="statusPill">● Online</span>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="page active" id="page-dashboard">
+        <p class="lead">Everything is running with smart defaults. Nothing to configure yet.</p>
+        <div class="cards">
+          <div class="card">
+            <div class="card-value" id="statModules">3</div>
+            <div class="card-label">Active modules</div>
+          </div>
+          <div class="card">
+            <div class="card-value" id="statUptime">0s</div>
+            <div class="card-label">Session uptime</div>
+          </div>
+          <div class="card">
+            <div class="card-value">Auto</div>
+            <div class="card-label">Mode</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Quick actions</h2>
+          <div class="actions">
+            <button class="btn primary" data-action="restart">Restart core</button>
+            <button class="btn" data-action="reload">Reload modules</button>
+            <button class="btn ghost" data-action="export">Export settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modules -->
+      <section class="page" id="page-modules">
+        <p class="lead">Toggle modules on or off. Defaults are tuned for most setups.</p>
+        <div class="panel" id="moduleList"><!-- filled by app.js --></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="page" id="page-settings">
+        <p class="lead">Only the essentials. Defaults work well — change only what you need.</p>
+        <div class="panel">
+          <label class="field">
+            <span>Display name</span>
+            <input type="text" id="settingName" value="NoxCore" maxlength="24" />
+          </label>
+          <label class="field switch-row">
+            <span>Reduce motion</span>
+            <button class="switch" id="settingMotion" role="switch" aria-checked="false" data-on="false"><span></span></button>
+          </label>
+          <label class="field switch-row">
+            <span>Compact mode</span>
+            <button class="switch" id="settingCompact" role="switch" aria-checked="false" data-on="false"><span></span></button>
+          </label>
+          <div class="actions">
+            <button class="btn primary" id="saveSettings">Save</button>
+            <button class="btn ghost" id="resetSettings">Reset to defaults</button>
+          </div>
+          <p class="hint" id="settingsHint"></p>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="page" id="page-about">
+        <div class="panel">
+          <h2>NoxCore</h2>
+          <p>A minimal control interface. Version 1.0.</p>
+          <ul class="about-list">
+            <li>Keyboard: press <kbd>1</kbd>–<kbd>4</kbd> to switch pages</li>
+            <li>All settings are stored locally in your browser</li>
+            <li>Built to stay out of your way</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
